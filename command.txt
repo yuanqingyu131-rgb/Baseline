@@ -1,0 +1,7 @@
+export PYTHONWARNINGS="ignore" && \
+export OMP_NUM_THREADS=1 && \
+export PYTHONPATH=$(pwd):$PYTHONPATH && \
+torchrun --nproc_per_node=1 tools/train_detr_ssod.py \
+configs/dino_detr/tomato_dino_semi_clean_baseline2.py \
+--launcher pytorch \
+--work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi_true_baseline2

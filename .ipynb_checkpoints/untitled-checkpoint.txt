@@ -1,0 +1,30 @@
+export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_od.py configs/dino_detr/tomato_dino_baseline.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_baseline
+
+
+
+export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_od.py configs/dino_detr/tomato_dino_baseline.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_baseline --resume-from /root/autodl-tmp/work_dirs/tomato_dino_baseline/epoch_19.pth && shutdown -h now
+
+
+
+export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi && shutdown -h now
+
+export PYTHONPATH=$(pwd):$PYTHONPATH
+python tools/test.py configs/dino_detr/tomato_dino_semi.py /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp/best_bbox_mAP_iter_6000.pth --eval bbox
+
+export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi
+
+export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi_cadp.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp && shutdown -h now
+
+export OMP_NUM_THREADS=1 && export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi_cadp.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp --resume-from /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp/iter_500.pth
+
+export PYTHONWARNINGS="ignore" && export OMP_NUM_THREADS=1 && export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi_cadp.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp --resume-from /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp/latest.pth
+
+
+export PYTHONWARNINGS="ignore" && export OMP_NUM_THREADS=1 && export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi_cadp.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp --resume-from /root/autodl-tmp/work_dirs/tomato_dino_semi_cadp/iter_6000.pth && shutdown -h now
+
+
+export PYTHONWARNINGS="ignore" && export OMP_NUM_THREADS=1 && export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi_baseline_clean.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/Baseline && shutdown -h now
+
+
+修正wrapper 阈值和 warm-up的baseline
+export PYTHONWARNINGS="ignore" && export OMP_NUM_THREADS=1 && export PYTHONPATH=$(pwd):$PYTHONPATH && torchrun --nproc_per_node=1 tools/train_detr_ssod.py configs/dino_detr/tomato_dino_semi_clean_baseline2.py --launcher pytorch --work-dir /root/autodl-tmp/work_dirs/tomato_dino_semi_true_baselinee && shutdown -h now

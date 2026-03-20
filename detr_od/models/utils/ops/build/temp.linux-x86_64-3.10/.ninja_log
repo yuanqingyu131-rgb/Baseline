@@ -1,0 +1,4 @@
+# ninja log v7
+1	6270	1773657344257211467	/root/autodl-tmp/Semi-DETR-main/detr_od/models/utils/ops/build/temp.linux-x86_64-3.10/root/autodl-tmp/Semi-DETR-main/detr_od/models/utils/ops/src/cpu/ms_deform_attn_cpu.o	bf1c75d2a10eeeb5
+1	19533	1773657344257211467	/root/autodl-tmp/Semi-DETR-main/detr_od/models/utils/ops/build/temp.linux-x86_64-3.10/root/autodl-tmp/Semi-DETR-main/detr_od/models/utils/ops/src/vision.o	a8e1bf889ffd1ed2
+1	23711	1773657344257211467	/root/autodl-tmp/Semi-DETR-main/detr_od/models/utils/ops/build/temp.linux-x86_64-3.10/root/autodl-tmp/Semi-DETR-main/detr_od/models/utils/ops/src/cuda/ms_deform_attn_cuda.o	f375b7c983fa641a
